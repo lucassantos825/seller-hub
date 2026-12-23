@@ -26,14 +26,14 @@ const columns: ColumnDef<Product>[] = [
   {
     accessorKey: 'sku',
     header: 'SKU',
-    cell: (info) => <span className="font-mono text-sm">{info.getValue()}</span>,
+    cell: (info) => <span className="font-mono text-sm">{info.getValue() as string}</span>,
   },
   {
     accessorKey: 'name',
     header: 'Produto',
     cell: (info) => (
       <div>
-        <p className="font-medium truncate max-w-[250px]">{info.getValue()}</p>
+        <p className="font-medium truncate max-w-[250px]">{info.getValue() as string}</p>
         <p className="text-xs text-muted-foreground">{info.row.original.variants.length} variante{info.row.original.variants.length !== 1 ? 's' : ''}</p>
       </div>
     ),
@@ -42,7 +42,7 @@ const columns: ColumnDef<Product>[] = [
     accessorFn: (row: Product) => row.category ?? '',
     header: 'Categoria',
     cell: (info) => info.getValue() ? (
-      <span className="px-2 py-0.5 text-xs rounded bg-muted">{info.getValue()}</span>
+      <span className="px-2 py-0.5 text-xs rounded bg-muted">{info.getValue() as string}</span>
     ) : (
       <span className="text-xs text-muted-foreground">—</span>
     ),
@@ -50,14 +50,14 @@ const columns: ColumnDef<Product>[] = [
   {
     accessorKey: 'cogs',
     header: 'CMV',
-    cell: (info) => <span className="font-medium">{formatBRL(info.getValue())}</span>,
+    cell: (info) => <span className="font-medium">{formatBRL(info.getValue() as number)}</span>,
   },
   {
     accessorKey: 'listings',
     header: 'Canais',
     cell: (info) => (
       <div className="flex gap-1">
-        {info.getValue().map((l: any) => (
+        {(info.getValue() as Array<{ channel: string; external_id: string; status: string }>).map((l: any) => (
           <span key={l.external_id} className={cn(
             'px-2 py-0.5 text-xs rounded',
             l.status === 'active' && 'bg-green-100 text-green-700',
