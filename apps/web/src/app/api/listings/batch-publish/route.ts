@@ -52,10 +52,15 @@ export async function POST(request: Request) {
   }
 
   // Create batch publish job
+  const firstListing = listings[0];
+  if (!firstListing) {
+    return NextResponse.json({ error: 'No listings found' }, { status: 400 });
+  }
+
   const { data: job, error: jobError } = await supabase
     .from('batch_publish_jobs')
     .insert({
-      store_id: listings[0].store_id,
+      store_id: firstListing.store_id,
       channel,
       name: `Publicação em lote - ${preset}`,
       status: 'queued',
