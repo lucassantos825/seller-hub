@@ -57,14 +57,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     dispatch({ type: 'REMOVE_TOAST', payload: id });
   }, []);
 
-  const contextValue: ToastContextType = {
+  const value = {
     toasts: state.toasts,
     toast,
     dismiss,
   };
 
   return (
-    <ToastContext.Provider value={contextValue}>
+    <ToastContext.Provider value={value}>
       {children}
     </ToastContext.Provider>
   );
