@@ -45,5 +45,5 @@ export function useToast() {
 }
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return <div>{children}</div>;
 }
