@@ -1,7 +1,7 @@
 'use client';
 
-import { cn } from '@seller-hub/shared/utils';
-import { formatBRL, formatDate } from '@seller-hub/shared/utils';
+import { cn } from '@/lib/shared/utils';
+import { formatBRL, formatDate } from '@/lib/shared/utils';
 import {
   LineChart,
   Line,

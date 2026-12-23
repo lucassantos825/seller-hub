@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { cn, formatBRL } from '@seller-hub/shared/utils';
+import { cn, formatBRL } from '@/lib/shared/utils';
 import { Bot, Sparkles, Loader2, CheckCircle, XCircle, ChevronLeft, ChevronRight, Copy, Eye, Edit2, FileText, MessageSquare } from 'lucide-react';
 
 interface AIContent {

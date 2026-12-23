@@ -1,7 +1,7 @@
 'use client';
 
 import { useSession, signOut } from 'next-auth/react';
-import { cn } from '@seller-hub/shared/utils';
+import { cn } from '@/lib/shared/utils';
 import { LogOut, User, Bell, Moon, Sun, Menu, ChevronDown } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 import { useTheme } from 'next-themes';

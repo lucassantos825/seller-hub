@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
 import { useSession } from 'next-auth/react';
-import { cn, formatRelativeTime } from '@seller-hub/shared/utils';
+import { cn, formatRelativeTime } from '@/lib/shared/utils';
 import { User, Mail, Phone, Building, Calendar, Shield, CheckCircle, AlertTriangle, Loader2, Save, Edit2 } from 'lucide-react';
 
 export default function ProfilePage() {

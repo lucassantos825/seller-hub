@@ -1,7 +1,7 @@
 'use client';
 
-import { cn } from '@seller-hub/shared/utils';
-import { formatPercent } from '@seller-hub/shared/utils';
+import { cn } from '@/lib/shared/utils';
+import { formatPercent } from '@/lib/shared/utils';
 import {
   BarChart,
   Bar,

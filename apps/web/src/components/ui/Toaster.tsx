@@ -1,7 +1,7 @@
 'use client';
 
 import { useToast } from '@/hooks/use-toast';
-import { cn } from '@seller-hub/shared/utils';
+import { cn } from '@/lib/shared/utils';
 import { X } from 'lucide-react';
 
 export function Toaster() {

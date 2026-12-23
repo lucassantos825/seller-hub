@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
-import { cn, formatBRL, formatRelativeTime, getSLAStatus } from '@seller-hub/shared/utils';
+import { cn, formatBRL, formatRelativeTime, getSLAStatus } from '@/lib/shared/utils';
 import { Search, Filter, ChevronDown, Truck, Package, AlertTriangle, Clock, MoreHorizontal, ExternalLink } from 'lucide-react';
 import { ColumnDef } from '@tanstack/react-table';
 import { useReactTable, getCoreRowModel, getSortedRowModel, getFilteredRowModel, getPaginationRowModel, flexRender, createColumnHelper } from '@tanstack/react-table';

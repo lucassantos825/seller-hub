@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
-import { ShopeeClient } from '@seller-hub/shopee-client';
-import { encryptObject } from '@seller-hub/shared/crypto';
+import { ShopeeClient } from '@/lib/shopee-client';
+import { encryptObject } from '@/lib/shared/crypto';
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 

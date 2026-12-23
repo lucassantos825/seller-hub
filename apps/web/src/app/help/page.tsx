@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { cn } from '@seller-hub/shared/utils';
+import { cn } from '@/lib/shared/utils';
 import { HelpCircle, Search, ChevronDown, ChevronUp, CheckCircle, AlertTriangle, Shield, Mail, MessageSquare, Bot, ExternalLink } from 'lucide-react';
 
 const FAQ_CATEGORIES = [

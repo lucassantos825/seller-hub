@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
-import { cn, formatBRL, formatPercent, formatCompact, formatRelativeTime } from '@seller-hub/shared/utils';
+import { cn, formatBRL, formatPercent, formatCompact, formatRelativeTime } from '@/lib/shared/utils';
 import { TrendingUp, TrendingDown, Minus, AlertTriangle, Package, ShoppingCart, DollarSign, Clock } from 'lucide-react';
 import { LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Cell } from 'recharts';
 import { KPICard } from '@/components/dashboard/KPICard';

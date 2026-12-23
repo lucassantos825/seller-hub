@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server';
-import { ShopeeClient } from '@seller-hub/shopee-client';
+import { ShopeeClient } from '@/lib/shopee-client';
 import { NextResponse } from 'next/server';
 
 export async function GET(request: Request) {

@@ -21,7 +21,6 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
-      "@seller-hub/shared/*": ["../../packages/shared/src/*"],
       "@seller-hub/margin-engine/*": ["../../packages/margin-engine/src/*"],
       "@seller-hub/ml-client/*": ["../../packages/ml-client/src/*"],
       "@seller-hub/shopee-client/*": ["../../packages/shopee-client/src/*"]

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { cn, formatBRL, formatPercent } from '@seller-hub/shared/utils';
+import { cn, formatBRL, formatPercent } from '@/lib/shared/utils';
 import { Megaphone, Plus, TrendingUp, DollarSign, Tag, Loader2, Calendar, Target, BarChart2 } from 'lucide-react';
 
 interface Campaign {
@@ -364,8 +364,4 @@ function CreateForm({ onClose }: { onClose: () => void }) {
 
 function formatDate(date: string) {
   return new Date(date).toLocaleDateString('pt-BR');
-}
-
-function formatBRL(value: number) {
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 }

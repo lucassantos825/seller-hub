@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { cn, formatBRL, formatPercent } from '@seller-hub/shared/utils';
+import { cn, formatBRL, formatPercent } from '@/lib/shared/utils';
 import { Calculator, Zap, Balance, TrendingUp, AlertTriangle, CheckCircle, Loader2 } from 'lucide-react';
-import { PRESETS } from '@seller-hub/shared/constants';
-import type { PricingPresetKey } from '@seller-hub/shared/constants';
+import { PRESETS } from '@/lib/shared/constants';
+import type { PricingPresetKey } from '@/lib/shared/constants';
 
 interface MarginResult {
   suggestedPrice: number;

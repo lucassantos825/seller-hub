@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useReducer, useCallback, ReactNode } from 'react';
+import { createContext, useContext, useReducer, useCallback } from 'react';
 
 type ToastVariant = 'default' | 'destructive' | 'success';
 
@@ -37,7 +37,7 @@ function toastReducer(state: ToastState, action: ToastAction): ToastState {
   }
 }
 
-export function ToastProvider({ children }: { children: ReactNode }) {
+export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(toastReducer, { toasts: [] });
 
   const toast = useCallback((props: Omit<Toast, 'id' | 'dismiss'>) => {

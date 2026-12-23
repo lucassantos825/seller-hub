@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import { cn } from '@seller-hub/shared/utils';
+import { cn } from '@/lib/shared/utils';
 import { Zap, Mail, Lock, User, Loader2, AlertCircle, CheckCircle } from 'lucide-react';
 
 export default function SignupPage() {

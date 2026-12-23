@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from '@seller-hub/shared/utils';
+import { cn } from '@/lib/shared/utils';
 import { AlertTriangle, Clock, Truck, CheckCircle, XCircle } from 'lucide-react';
 
 interface SLAOrder {

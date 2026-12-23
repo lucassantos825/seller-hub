@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { cn, formatRelativeTime } from '@seller-hub/shared/utils';
+import { cn, formatRelativeTime } from '@/lib/shared/utils';
 import { MessageSquare, Bell, Check, X, Loader2, Bot, Hash, User, Settings, Plus, Trash2 } from 'lucide-react';
 
 interface TelegramBot {

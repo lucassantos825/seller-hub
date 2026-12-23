@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server';
-import { MLClient } from '@seller-hub/ml-client';
+import { MLClient } from '@/lib/ml-client';
 import { NextResponse } from 'next/server';
 
 export async function GET(request: Request) {

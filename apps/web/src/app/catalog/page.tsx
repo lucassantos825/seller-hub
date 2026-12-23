@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
-import { cn, formatBRL } from '@seller-hub/shared/utils';
+import { cn, formatBRL } from '@/lib/shared/utils';
 import { Plus, Search, Filter, ChevronDown, MoreHorizontal, Edit, Image, Trash2, Link2, Calculator } from 'lucide-react';
 import { PricingDrawer } from '@/components/catalog/PricingDrawer';
 import { ProductFormDialog } from '@/components/catalog/ProductFormDialog';

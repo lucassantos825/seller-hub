@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
-import { cn, formatRelativeTime } from '@seller-hub/shared/utils';
+import { cn, formatRelativeTime } from '@/lib/shared/utils';
 import { Store, Plus, Truck, Package, CheckCircle, AlertCircle, X, Loader2, ExternalLink, Settings, Trash2, RefreshCw } from 'lucide-react';
 
 interface Store {

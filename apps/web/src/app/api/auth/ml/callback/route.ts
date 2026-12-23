@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
-import { MLClient } from '@seller-hub/ml-client';
-import { encryptObject } from '@seller-hub/shared/crypto';
+import { MLClient } from '@/lib/ml-client';
+import { encryptObject } from '@/lib/shared/crypto';
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 

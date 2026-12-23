@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
 import { useSession } from 'next-auth/react';
-import { cn } from '@seller-hub/shared/utils';
+import { cn } from '@/lib/shared/utils';
 import { User, Mail, Lock, Bell, Shield, Palette, Globe, Save, Loader2, Eye, EyeOff } from 'lucide-react';
 
 export default function SettingsPage() {
