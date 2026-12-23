@@ -4,7 +4,6 @@ import './globals.css';
 import { Providers } from './providers';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Header } from '@/components/layout/Header';
-import { Toaster } from '@/components/ui/Toaster';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -52,7 +51,6 @@ export default function RootLayout({
               </main>
             </div>
           </div>
-          <Toaster />
         </Providers>
       </body>
     </html>
