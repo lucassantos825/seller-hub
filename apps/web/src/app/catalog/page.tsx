@@ -24,11 +24,11 @@ interface Product {
 const columnHelper = createColumnHelper<Product>();
 
 const columns: ColumnDef<Product>[] = [
-  columnHelper.accessor('sku', {
+  columnHelper.accessor((row) => row.sku, {
     header: 'SKU',
     cell: (info) => <span className="font-mono text-sm">{info.getValue()}</span>,
   }),
-  columnHelper.accessor('name', {
+  columnHelper.accessor((row) => row.name, {
     header: 'Produto',
     cell: (info) => (
       <div>
@@ -37,7 +37,7 @@ const columns: ColumnDef<Product>[] = [
       </div>
     ),
   }),
-  columnHelper.accessor('category', {
+  columnHelper.accessor((row) => row.category, {
     header: 'Categoria',
     cell: (info) => info.getValue() ? (
       <span className="px-2 py-0.5 text-xs rounded bg-muted">{info.getValue()}</span>
@@ -45,11 +45,11 @@ const columns: ColumnDef<Product>[] = [
       <span className="text-xs text-muted-foreground">—</span>
     ),
   }),
-  columnHelper.accessor('cogs', {
+  columnHelper.accessor((row) => row.cogs, {
     header: 'CMV',
     cell: (info) => <span className="font-medium">{formatBRL(info.getValue())}</span>,
   }),
-  columnHelper.accessor('listings', {
+  columnHelper.accessor((row) => row.listings, {
     header: 'Canais',
     cell: (info) => (
       <div className="flex gap-1">
