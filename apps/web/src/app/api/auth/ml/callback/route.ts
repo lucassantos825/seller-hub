@@ -41,9 +41,9 @@ export async function GET(request: Request) {
   try {
     // Exchange code for tokens
     const mlClient = new MLClient({
-      clientId: process.env.MERCADOLIVRE_CLIENT_ID!,
-      clientSecret: process.env.MERCADOLIVRE_CLIENT_SECRET!,
-      redirectUri: process.env.MERCADOLIVRE_REDIRECT_URI!,
+      clientId: process.env['MERCADOLIVRE_CLIENT_ID']!,
+      clientSecret: process.env['MERCADOLIVRE_CLIENT_SECRET']!,
+      redirectUri: process.env['MERCADOLIVRE_REDIRECT_URI']!,
     });
 
     const tokens = await mlClient.exchangeCodeForTokens(code);
