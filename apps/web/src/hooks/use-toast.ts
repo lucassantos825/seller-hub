@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useReducer, useCallback } from 'react';
+import { useCallback, useState } from 'react';
 
 type ToastVariant = 'default' | 'destructive' | 'success';
 
@@ -9,71 +9,41 @@ interface Toast {
   title: string;
   description?: string;
   variant?: ToastVariant;
-  dismiss: () => void;
 }
 
-interface ToastState {
-  toasts: Toast[];
+let toastState: { toasts: Toast[] } = { toasts: [] };
+let listeners: Array<(toasts: Toast[]) => void> = [];
+
+function notify() {
+  listeners.forEach((listener) => listener(toastState.toasts));
 }
 
-type ToastAction =
-  | { type: 'ADD_TOAST'; payload: Toast }
-  | { type: 'REMOVE_TOAST'; payload: string };
-
-interface ToastContextType {
-  toasts: Toast[];
-  toast: (props: Omit<Toast, 'id' | 'dismiss'>) => string;
-  dismiss: (id: string) => void;
-}
-
-const ToastContext = createContext<ToastContextType | null>(null);
-
-function toastReducer(state: ToastState, action: ToastAction): ToastState {
-  switch (action.type) {
-    case 'ADD_TOAST':
-      return { ...state, toasts: [...state.toasts, action.payload] };
-    case 'REMOVE_TOAST':
-      return { ...state, toasts: state.toasts.filter((t) => t.id !== action.payload) };
-    default:
-      return state;
-  }
-}
-
-export function ToastProvider({ children }: { children: React.ReactNode }) {
-  const [state, dispatch] = useReducer(toastReducer, { toasts: [] });
+export function useToast() {
+  const [, forceUpdate] = useState({});
 
   const toast = useCallback((props: Omit<Toast, 'id' | 'dismiss'>) => {
     const id = Math.random().toString(36).substring(2, 9);
     const newToast: Toast = {
       ...props,
       id,
-      dismiss: () => dispatch({ type: 'REMOVE_TOAST', payload: id }),
+      dismiss: () => {
+        toastState.toasts = toastState.toasts.filter((t) => t.id !== id);
+        notify();
+      },
     };
-    dispatch({ type: 'ADD_TOAST', payload: newToast });
+    toastState.toasts = [...toastState.toasts, newToast];
+    notify();
     return id;
   }, []);
 
   const dismiss = useCallback((id: string) => {
-    dispatch({ type: 'REMOVE_TOAST', payload: id });
+    toastState.toasts = toastState.toasts.filter((t) => t.id !== id);
+    notify();
   }, []);
 
-  const value = {
-    toasts: state.toasts,
-    toast,
-    dismiss,
-  };
-
-  return (
-    <ToastContext.Provider value={value}>
-      {children}
-    </ToastContext.Provider>
-  );
+  return { toasts: toastState.toasts, toast, dismiss };
 }
 
-export function useToast() {
-  const context = useContext(ToastContext);
-  if (!context) {
-    throw new Error('useToast must be used within a ToastProvider');
-  }
-  return context;
+export function ToastProvider({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
 }
