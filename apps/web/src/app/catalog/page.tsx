@@ -24,11 +24,11 @@ interface Product {
 const columnHelper = createColumnHelper<Product>();
 
 const columns: ColumnDef<Product>[] = [
-  columnHelper.accessor((row) => row.sku, {
+  columnHelper.accessor((row: Product) => row.sku as unknown, {
     header: 'SKU',
     cell: (info) => <span className="font-mono text-sm">{info.getValue()}</span>,
   }),
-  columnHelper.accessor((row) => row.name, {
+  columnHelper.accessor((row: Product) => row.name as unknown, {
     header: 'Produto',
     cell: (info) => (
       <div>
@@ -37,7 +37,7 @@ const columns: ColumnDef<Product>[] = [
       </div>
     ),
   }),
-  columnHelper.accessor((row) => row.category, {
+  columnHelper.accessor((row: Product) => row.category as unknown, {
     header: 'Categoria',
     cell: (info) => info.getValue() ? (
       <span className="px-2 py-0.5 text-xs rounded bg-muted">{info.getValue()}</span>
@@ -45,11 +45,11 @@ const columns: ColumnDef<Product>[] = [
       <span className="text-xs text-muted-foreground">—</span>
     ),
   }),
-  columnHelper.accessor((row) => row.cogs, {
+  columnHelper.accessor((row: Product) => row.cogs as unknown, {
     header: 'CMV',
     cell: (info) => <span className="font-medium">{formatBRL(info.getValue())}</span>,
   }),
-  columnHelper.accessor((row) => row.listings, {
+  columnHelper.accessor((row: Product) => row.listings as unknown, {
     header: 'Canais',
     cell: (info) => (
       <div className="flex gap-1">
