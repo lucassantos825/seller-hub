@@ -1,7 +1,7 @@
-import type { NextConfig } from 'next';
-import withPWA from 'next-pwa';
+/** @type {import('next').NextConfig} */
+const withPWA = require('next-pwa');
 
-const nextConfig: NextConfig = {
+const nextConfig = {
   reactStrictMode: true,
   experimental: {
     optimizePackageImports: ['lucide-react'],
@@ -80,4 +80,4 @@ const withPWAConfig = withPWA({
   ],
 });
 
-export default withPWAConfig(nextConfig);
+module.exports = withPWAConfig(nextConfig);
