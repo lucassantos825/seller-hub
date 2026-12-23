@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { cn, formatBRL, formatPercent } from '@/lib/shared/utils';
-import { X, AlertTriangle, CheckCircle, Loader2, Zap, Balance, TrendingUp } from 'lucide-react';
-import { PRESETS } from '@/lib/shared/constants';
+import { X, AlertTriangle, CheckCircle, Loader2, Zap, Scale, TrendingUp } from 'lucide-react';
+import { PRICING_PRESETS } from '@/lib/shared/constants';
 import type { PricingPresetKey } from '@/lib/shared/constants';
 
 interface PricingDrawerProps {
@@ -36,7 +36,7 @@ interface MarginCalculation {
 
 const PRESET_ICONS: Record<PricingPresetKey, React.ComponentType<{ className?: string }>> = {
   rapido: Zap,
-  equilibrado: Balance,
+  equilibrado: Scale,
   'margem-alta': TrendingUp,
 };
 
@@ -53,7 +53,7 @@ const PRESET_DESCRIPTIONS: Record<PricingPresetKey, string> = {
 };
 
 function calculateMargin(price: number, cogs: number, preset: PricingPresetKey): MarginCalculation {
-  const config = PRESETS[preset];
+  const config = PRICING_PRESETS[preset];
   const commission = price * config.defaultCommissionPct;
   const tax = price * config.defaultTaxPct;
   const grossProfit = price - commission - config.defaultFixedFee - config.defaultShippingCost - tax - cogs - 0; // ads = 0 for now

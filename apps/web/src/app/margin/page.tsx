@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { cn, formatBRL, formatPercent } from '@/lib/shared/utils';
-import { Calculator, Zap, Balance, TrendingUp, AlertTriangle, CheckCircle, Loader2 } from 'lucide-react';
-import { PRESETS } from '@/lib/shared/constants';
+import { Calculator, Zap, Scale, TrendingUp, AlertTriangle, CheckCircle, Loader2 } from 'lucide-react';
+import { PRICING_PRESETS } from '@/lib/shared/constants';
 import type { PricingPresetKey } from '@/lib/shared/constants';
 
 interface MarginResult {
@@ -23,12 +23,12 @@ interface MarginResult {
 
 const PRESET_CONFIG = {
   rapido: { icon: Zap, label: 'Rápido', desc: 'Margem mínima 10%', color: 'text-warning bg-warning/10' },
-  equilibrado: { icon: Balance, label: 'Equilibrado', desc: 'Margem mínima 20%', color: 'text-primary bg-primary/10' },
+  equilibrado: { icon: Scale, label: 'Equilibrado', desc: 'Margem mínima 20%', color: 'text-primary bg-primary/10' },
   'margem-alta': { icon: TrendingUp, label: 'Margem Alta', desc: 'Margem mínima 35%', color: 'text-success bg-success/10' },
 } as const;
 
 function calculateSuggestedPrice(cogs: number, preset: PricingPresetKey): MarginResult {
-  const config = PRESETS[preset];
+  const config = PRICING_PRESETS[preset];
   const denominator = 1 - config.defaultCommissionPct - config.defaultTaxPct - config.minMarginPct;
   if (denominator <= 0) {
     return {
@@ -92,7 +92,7 @@ export default function MarginPage() {
         defaultFixedFee: fixedFee,
         defaultShippingCost: shipping,
         defaultTaxPct: tax / 100,
-        minMarginPct: PRESETS[activePreset].minMarginPct,
+        minMarginPct: PRICING_PRESETS[activePreset].minMarginPct,
       };
       const denominator = 1 - customConfig.defaultCommissionPct - customConfig.defaultTaxPct - customConfig.minMarginPct;
       if (denominator > 0) {

@@ -172,10 +172,10 @@ export default function AdsPage() {
       {/* Tabs */}
       <div className="bg-card border rounded-lg overflow-hidden">
         <div className="border-b flex gap-1 p-1">
-          {[
+          {([
             { key: 'campaigns', label: 'Campanhas', icon: BarChart2 },
             { key: 'coupons', label: 'Cupons', icon: Tag },
-          ].map((tab) => {
+          ] as const).map((tab) => {
             const Icon = tab.icon;
             return (
               <button
