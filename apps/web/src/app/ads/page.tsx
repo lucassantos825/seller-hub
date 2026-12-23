@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { cn, formatBRL, formatPercent } from '@/lib/shared/utils';
-import { Megaphone, Plus, TrendingUp, DollarSign, Tag, Loader2, Calendar, Target, BarChart2 } from 'lucide-react';
+import { Megaphone, Plus, TrendingUp, DollarSign, Tag, Loader2, Calendar, Target, BarChart2, X } from 'lucide-react';
 
 interface Campaign {
   id: string;
