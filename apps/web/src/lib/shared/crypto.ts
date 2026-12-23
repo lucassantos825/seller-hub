@@ -1,28 +1,17 @@
-import sodium from 'libsodium-wrappers';
 import nacl from 'tweetnacl';
 import naclUtil from 'tweetnacl-util';
-
-let sodiumReady = false;
-
-async function ensureSodiumReady(): Promise<void> {
-  if (!sodiumReady) {
-    await sodium.ready;
-    sodiumReady = true;
-  }
-}
 
 /**
  * Encryption key derived from environment variable.
  * In production, use a proper key management system (Vault, AWS KMS, etc.)
- * Key must be 32 bytes for libsodium/tweetnacl secretbox.
+ * Key must be 32 bytes for tweetnacl secretbox.
  */
 function getEncryptionKey(): Uint8Array {
   const keyString = process.env.ENCRYPTION_KEY;
   if (!keyString) {
     throw new Error('ENCRYPTION_KEY environment variable is not set');
   }
-  // Derive 32-byte key from string using libsodium's key derivation
-  // For simplicity, we use a hash-like derivation. In production, use proper KDF.
+  // Derive 32-byte key from string
   const key = new Uint8Array(32);
   for (let i = 0; i < keyString.length && i < 32; i++) {
     key[i] = keyString.charCodeAt(i) & 0xff;
@@ -40,40 +29,10 @@ function getEncryptionKey(): Uint8Array {
 }
 
 /**
- * Encrypts plaintext using libsodium secretbox (XSalsa20-Poly1305).
+ * Encrypts plaintext using tweetnacl secretbox (XSalsa20-Poly1305).
  * Returns base64-encoded ciphertext and nonce.
  */
-export async function encrypt(plaintext: string): Promise<{ ciphertext: string; nonce: string }> {
-  await ensureSodiumReady();
-  const key = getEncryptionKey();
-  const nonce = sodium.randombytes_buf(sodium.crypto_secretbox_NONCEBYTES);
-  const message = sodium.from_string(plaintext);
-  const ciphertext = sodium.crypto_secretbox_easy(message, nonce, key);
-
-  return {
-    ciphertext: sodium.to_base64(ciphertext, sodium.base64_variants.ORIGINAL),
-    nonce: sodium.to_base64(nonce, sodium.base64_variants.ORIGINAL),
-  };
-}
-
-/**
- * Decrypts ciphertext using libsodium secretbox.
- * Returns plaintext string or throws on authentication failure.
- */
-export async function decrypt(ciphertextB64: string, nonceB64: string): Promise<string> {
-  await ensureSodiumReady();
-  const key = getEncryptionKey();
-  const ciphertext = sodium.from_base64(ciphertextB64, sodium.base64_variants.ORIGINAL);
-  const nonce = sodium.from_base64(nonceB64, sodium.base64_variants.ORIGINAL);
-  const message = sodium.crypto_secretbox_open_easy(ciphertext, nonce, key);
-  return sodium.to_string(message);
-}
-
-/**
- * Fallback encryption using tweetnacl (lighter weight, no async init).
- * Uses the same key derivation.
- */
-export function encryptSync(plaintext: string): { ciphertext: string; nonce: string } {
+export function encrypt(plaintext: string): { ciphertext: string; nonce: string } {
   const key = getEncryptionKey();
   const nonce = nacl.randomBytes(nacl.secretbox.nonceLength);
   const message = naclUtil.decodeUTF8(plaintext);
@@ -86,9 +45,10 @@ export function encryptSync(plaintext: string): { ciphertext: string; nonce: str
 }
 
 /**
- * Fallback decryption using tweetnacl.
+ * Decrypts ciphertext using tweetnacl secretbox.
+ * Returns plaintext string or throws on authentication failure.
  */
-export function decryptSync(ciphertextB64: string, nonceB64: string): string {
+export function decrypt(ciphertextB64: string, nonceB64: string): string {
   const key = getEncryptionKey();
   const ciphertext = naclUtil.decodeBase64(ciphertextB64);
   const nonce = naclUtil.decodeBase64(nonceB64);
@@ -112,7 +72,7 @@ export async function encryptObject<T>(obj: T): Promise<{ ciphertext: string; no
  * High-level API: decrypts and parses JSON.
  */
 export async function decryptObject<T>(ciphertextB64: string, nonceB64: string): Promise<T> {
-  const json = await decrypt(ciphertextB64, nonceB64);
+  const json = decrypt(ciphertextB64, nonceB64);
   return JSON.parse(json);
 }
 
@@ -120,11 +80,11 @@ export async function decryptObject<T>(ciphertextB64: string, nonceB64: string):
  * Synchronous versions for edge functions where async init may be problematic.
  */
 export function encryptObjectSync<T>(obj: T): { ciphertext: string; nonce: string } {
-  return encryptSync(JSON.stringify(obj));
+  return encrypt(JSON.stringify(obj));
 }
 
 export function decryptObjectSync<T>(ciphertextB64: string, nonceB64: string): T {
-  const json = decryptSync(ciphertextB64, nonceB64);
+  const json = decrypt(ciphertextB64, nonceB64);
   return JSON.parse(json);
 }
 
@@ -132,26 +92,11 @@ export function decryptObjectSync<T>(ciphertextB64: string, nonceB64: string): T
  * Verifies encryption/decryption round-trip works.
  * Useful for health checks and key rotation validation.
  */
-export async function verifyEncryption(): Promise<boolean> {
+export function verifyEncryption(): boolean {
   try {
     const testData = { test: true, timestamp: Date.now(), random: Math.random() };
-    const { ciphertext, nonce } = await encryptObject(testData);
-    const decrypted = await decryptObject<typeof testData>(ciphertext, nonce);
-    return (
-      decrypted.test === testData.test &&
-      decrypted.timestamp === testData.timestamp &&
-      decrypted.random === testData.random
-    );
-  } catch {
-    return false;
-  }
-}
-
-export function verifyEncryptionSync(): boolean {
-  try {
-    const testData = { test: true, timestamp: Date.now(), random: Math.random() };
-    const { ciphertext, nonce } = encryptObjectSync(testData);
-    const decrypted = decryptObjectSync<typeof testData>(ciphertext, nonce);
+    const { ciphertext, nonce } = encrypt(JSON.stringify(testData));
+    const decrypted = decryptObject<typeof testData>(ciphertext, nonce);
     return (
       decrypted.test === testData.test &&
       decrypted.timestamp === testData.timestamp &&
