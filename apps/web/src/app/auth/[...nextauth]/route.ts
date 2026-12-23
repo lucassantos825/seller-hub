@@ -29,7 +29,7 @@ const handler = NextAuth({
         return {
           id: data.user.id,
           email: data.user.email,
-          name: data.user.user_metadata?.full_name || data.user.email,
+          name: data.user.user_metadata?.['full_name'] || data.user.email,
         };
       },
     }),
