@@ -1,10 +1,8 @@
 {
-  "name": "seller-hub",
   "framework": "nextjs",
   "buildCommand": "pnpm build",
   "devCommand": "pnpm dev",
   "installCommand": "pnpm install",
-  "rootDirectory": "apps/web",
   "outputDirectory": ".next",
   "regions": ["gru1"],
   "functions": {
@@ -20,12 +18,6 @@
         { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "X-XSS-Protection", "value": "1; mode=block" }
       ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/api/auth/:path*",
-      "destination": "/api/auth/:path*"
     }
   ]
 }
