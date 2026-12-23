@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
 import { cn, formatBRL } from '@/lib/shared/utils';
 import { Plus, Search, Filter, ChevronDown, MoreHorizontal, Edit, Image, Trash2, Link2, Calculator } from 'lucide-react';
@@ -97,8 +97,8 @@ export default function CatalogPage() {
     }
   }
 
-  // Definir colunas dentro do componente para ter acesso às funções handler
-  const columns = useMemo(() => [
+  // Definir colunas manualmente para evitar problemas de inferência de tipos do TanStack Table v8
+  const columns: ColumnDef<Product>[] = [
     {
       accessorKey: 'sku',
       header: 'SKU',
@@ -176,7 +176,7 @@ export default function CatalogPage() {
         </div>
       ),
     },
-  ], []);
+  ];
 
   async function fetchProducts() {
     try {
