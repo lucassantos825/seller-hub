@@ -151,8 +151,3 @@ export default function IntegrationsPage() {
     </div>
   );
 }
-
-const CHANNEL_CONFIG = {
-  mercadolivre: { name: 'Mercado Livre', icon: Truck, color: 'bg-yellow-500', authUrl: '/api/auth/ml/start' },
-  shopee: { name: 'Shopee', icon: Package, color: 'bg-orange-500', authUrl: '/api/auth/shopee/start' },
-};
