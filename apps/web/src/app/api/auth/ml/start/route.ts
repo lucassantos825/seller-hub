@@ -19,9 +19,9 @@ export async function GET(request: Request) {
   // Store state in cookie for validation
   const response = NextResponse.redirect(
     new MLClient({
-      clientId: process.env.MERCADOLIVRE_CLIENT_ID!,
-      clientSecret: process.env.MERCADOLIVRE_CLIENT_SECRET!,
-      redirectUri: process.env.MERCADOLIVRE_REDIRECT_URI!,
+      clientId: process.env['MERCADOLIVRE_CLIENT_ID']!,
+      clientSecret: process.env['MERCADOLIVRE_CLIENT_SECRET']!,
+      redirectUri: process.env['MERCADOLIVRE_REDIRECT_URI']!,
     }).getAuthUrl(state)
   );
 

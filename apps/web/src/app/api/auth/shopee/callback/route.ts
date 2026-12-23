@@ -34,9 +34,9 @@ export async function GET(request: Request) {
 
   try {
     const shopeeClient = new ShopeeClient({
-      partnerId: process.env.SHOPEE_PARTNER_ID!,
-      partnerKey: process.env.SHOPEE_PARTNER_KEY!,
-      redirectUri: process.env.SHOPEE_REDIRECT_URI!,
+      partnerId: process.env['SHOPEE_PARTNER_ID']!,
+      partnerKey: process.env['SHOPEE_PARTNER_KEY']!,
+      redirectUri: process.env['SHOPEE_REDIRECT_URI']!,
     });
 
     const tokens = await shopeeClient.exchangeCodeForTokens(code, parseInt(shopId));
