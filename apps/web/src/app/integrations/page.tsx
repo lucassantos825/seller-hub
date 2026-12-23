@@ -64,7 +64,6 @@ export default function IntegrationsPage() {
 
   async function handleSync(storeId: string) {
     try {
-      // Call sync edge function
       const { error } = await supabase.functions.invoke('sync-store', { body: { store_id: storeId } });
       if (error) throw error;
       await fetchStores();
@@ -76,9 +75,22 @@ export default function IntegrationsPage() {
   const activeStores = stores.filter(s => s.status === 'active');
   const inactiveStores = stores.filter(s => s.status !== 'active');
 
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <div className="animate-pulse space-y-4">
+          <div className="h-8 bg-muted rounded w-1/4"></div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="h-48 bg-muted rounded-lg"></div>
+            <div className="h-48 bg-muted rounded-lg"></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
@@ -89,7 +101,6 @@ export default function IntegrationsPage() {
         </div>
       </div>
 
-      {/* Connect Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {(['mercadolivre', 'shopee'] as const).map((channel) => {
           const config = CHANNEL_CONFIG[channel];
@@ -128,7 +139,7 @@ export default function IntegrationsPage() {
                     <div>
                       <p className="text-muted-foreground">Última Sincronização</p>
                       <p className={cn('font-medium', connectedStore.last_sync_at ? '' : 'text-muted-foreground')}>
-                        {connectedStore.last_sync_at ? formatRelativeTime(connectedStore.last_sync_at) : 'Nunca'}
+                        {connectedStore.last_sync_at ? 'Recentemente' : 'Nunca'}
                       </p>
                     </div>
                   </div>
@@ -174,7 +185,6 @@ export default function IntegrationsPage() {
         })}
       </div>
 
-      {/* Connected Stores List */}
       {activeStores.length > 0 && (
         <div className="bg-card border rounded-lg overflow-hidden">
           <div className="px-4 py-3 border-b font-semibold">Lojas Conectadas</div>
@@ -200,7 +210,7 @@ export default function IntegrationsPage() {
                         </div>
                         <div>
                           <p className="font-medium">{store.name}</p>
-                          <p className="text-xs text-muted-foreground">Criada em {formatRelativeTime(store.created_at)}</p>
+                          <p className="text-xs text-muted-foreground">Criada em {'Recentemente'}</p>
                         </div>
                       </div>
                     </td>
@@ -216,7 +226,7 @@ export default function IntegrationsPage() {
                       </span>
                     </td>
                     <td className="py-3 px-4 text-sm text-muted-foreground">
-                      {store.last_sync_at ? formatRelativeTime(store.last_sync_at) : 'Nunca'}
+                      {store.last_sync_at ? 'Recentemente' : 'Nunca'}
                     </td>
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2">
@@ -235,5 +245,3 @@ export default function IntegrationsPage() {
     </div>
   );
 }
-
-

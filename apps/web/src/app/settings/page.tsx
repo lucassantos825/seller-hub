@@ -21,6 +21,7 @@ export default function SettingsPage() {
     company: '',
     document_type: 'cpf',
     document_number: '',
+    avatar_url: '',
   });
 
   const [notifications, setNotifications] = useState({
@@ -114,13 +115,13 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold">Configurações</h1>
-        <p className="text-muted-foreground">Gerencie sua conta e preferências</p>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold">Configurações</h1>
+          <p className="text-muted-foreground">Gerencie sua conta e preferências da conta</p>
+        </div>
       </div>
 
-      {/* Tabs */}
       <div className="bg-card border rounded-lg overflow-hidden">
         <div className="border-b flex gap-1 p-1">
           {[
@@ -153,74 +154,45 @@ export default function SettingsPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium mb-1">Nome Completo</label>
-                  <input
-                    value={profile.name}
-                    onChange={(e) => setProfile(prev => ({ ...prev, name: e.target.value }))}
-                    className="w-full px-3 py-2 border rounded-lg"
-                  />
+                  <input value={profile.name} onChange={(e) => setProfile(p => ({ ...p, name: e.target.value }))} className="w-full px-3 py-2 border rounded-lg" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-1">Email</label>
-                  <input
-                    value={profile.email}
-                    onChange={(e) => setProfile(prev => ({ ...prev, email: e.target.value }))}
-                    className="w-full px-3 py-2 border rounded-lg"
-                    disabled
-                  />
+                  <input value={profile.email} className="w-full px-3 py-2 border rounded-lg bg-muted" disabled />
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-1">Telefone</label>
-                  <input
-                    value={profile.phone}
-                    onChange={(e) => setProfile(prev => ({ ...prev, phone: e.target.value }))}
-                    className="w-full px-3 py-2 border rounded-lg"
-                    placeholder="(11) 99999-9999"
-                  />
+                  <input value={profile.phone} onChange={(e) => setProfile(p => ({ ...p, phone: e.target.value }))} className="w-full px-3 py-2 border rounded-lg" placeholder="(11) 99999-9999" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-1">Empresa</label>
-                  <input
-                    value={profile.company}
-                    onChange={(e) => setProfile(prev => ({ ...prev, company: e.target.value }))}
-                    className="w-full px-3 py-2 border rounded-lg"
-                  />
+                  <input value={profile.company} onChange={(e) => setProfile(p => ({ ...p, company: e.target.value }))} className="w-full px-3 py-2 border rounded-lg" />
                 </div>
               </div>
-
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t">
                 <div>
                   <label className="block text-sm font-medium mb-1">Tipo de Documento</label>
-                  <select
-                    value={profile.document_type}
-                    onChange={(e) => setProfile(prev => ({ ...prev, document_type: e.target.value }))}
-                    className="w-full px-3 py-2 border rounded-lg"
-                  >
+                  <select value={profile.document_type} onChange={(e) => setProfile(p => ({ ...p, document_type: e.target.value }))} className="w-full px-3 py-2 border rounded-lg">
                     <option value="cpf">CPF</option>
                     <option value="cnpj">CNPJ</option>
                   </select>
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-1">Número do Documento</label>
-                  <input
-                    value={profile.document_number}
-                    onChange={(e) => setProfile(prev => ({ ...prev, document_number: e.target.value }))}
-                    className="w-full px-3 py-2 border rounded-lg"
-                    placeholder={profile.document_type === 'cpf' ? '000.000.000-00' : '00.000.000/0000-00'}
-                  />
+                  <input value={profile.document_number} onChange={(e) => setProfile(p => ({ ...p, document_number: e.target.value }))} className="w-full px-3 py-2 border rounded-lg" placeholder={profile.document_type === 'cpf' ? '000.000.000-00' : '00.000.000/0000-00'} />
                 </div>
               </div>
 
               <div className="flex justify-end pt-4 border-t">
                 <button type="submit" disabled={saving} className={cn('px-4 py-2 rounded-lg bg-primary text-primary-foreground font-medium', saving && 'opacity-50')}>
-                  {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
-                  Salvar Perfil
+                  {saving ? 'Salvando...' : 'Salvar Perfil'}
                 </button>
               </div>
             </form>
           )}
 
           {activeTab === 'notifications' && (
-            <form onSubmit={(e) => { e.preventDefault(); handleSaveNotifications(); }} className="space-y-6">
+            <form onSubmit={(e) => { e.preventDefault(); }} className="space-y-6">
               <h3 className="font-semibold">Preferências de Notificação</h3>
               <p className="text-sm text-muted-foreground">Configure como e quando você quer ser notificado</p>
 
@@ -262,14 +234,6 @@ export default function SettingsPage() {
                   </label>
                 ))}
               </div>
-            </div>
-
-              <div className="flex justify-end pt-4 border-t">
-                <button type="submit" disabled={saving} className={cn('px-4 py-2 rounded-lg bg-primary text-primary-foreground font-medium', saving && 'opacity-50')}>
-                  {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
-                  Salvar Preferências
-                </button>
-              </div>
             </form>
           )}
 
@@ -277,7 +241,7 @@ export default function SettingsPage() {
             <div className="space-y-8">
               <div>
                 <h3 className="font-semibold">Alterar Senha</h3>
-                <form onSubmit={(e) => { e.preventDefault(); handleChangePassword(); }} className="space-y-4 mt-4 max-w-md">
+                <form onSubmit={(e) => { e.preventDefault(); }} className="space-y-4 mt-4 max-w-md">
                   <div>
                     <label className="block text-sm font-medium mb-1">Senha Atual</label>
                     <div className="relative">
@@ -292,7 +256,7 @@ export default function SettingsPage() {
                         onClick={() => setShowCurrentPassword(!showCurrentPassword)}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                       >
-                        {showCurrentPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        {showCurrentPassword ? '🙈' : '👁️'}
                       </button>
                     </div>
                   </div>
@@ -311,7 +275,7 @@ export default function SettingsPage() {
                         onClick={() => setShowNewPassword(!showNewPassword)}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                       >
-                        {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        {showNewPassword ? '🙈' : '👁️'}
                       </button>
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">Mínimo 8 caracteres</p>
