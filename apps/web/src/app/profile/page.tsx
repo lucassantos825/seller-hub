@@ -293,14 +293,4 @@ function StatCard({ label, value, icon: Icon }: { label: string; value: string; 
   );
 }
 
-function formatRelativeTime(date: string) {
-  const d = new Date(date);
-  const now = new Date();
-  const diffMs = now.getTime() - d.getTime();
-  const diffMins = Math.floor(diffMs / 60000);
-  const diffHours = Math.floor(diffMins / 60);
-  const diffDays = Math.floor(diffHours / 24);
-  if (diffMins < 60) return `${diffMins}min atrás`;
-  if (diffHours < 24) return `${diffHours}h atrás`;
-  return `${diffDays}d atrás`;
-}
+

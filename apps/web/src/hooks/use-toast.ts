@@ -20,11 +20,13 @@ type ToastAction =
   | { type: 'ADD_TOAST'; payload: Toast }
   | { type: 'REMOVE_TOAST'; payload: string };
 
-const ToastContext = createContext<{
+interface ToastContextType {
   toasts: Toast[];
   toast: (props: Omit<Toast, 'id' | 'dismiss'>) => string;
   dismiss: (id: string) => void;
-} | null>(null);
+}
+
+const ToastContext = createContext<ToastContextType | null>(null);
 
 function toastReducer(state: ToastState, action: ToastAction): ToastState {
   switch (action.type) {
@@ -55,8 +57,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     dispatch({ type: 'REMOVE_TOAST', payload: id });
   }, []);
 
+  const contextValue: ToastContextType = {
+    toasts: state.toasts,
+    toast,
+    dismiss,
+  };
+
   return (
-    <ToastContext.Provider value={{ toasts: state.toasts, toast, dismiss }}>
+    <ToastContext.Provider value={contextValue}>
       {children}
     </ToastContext.Provider>
   );

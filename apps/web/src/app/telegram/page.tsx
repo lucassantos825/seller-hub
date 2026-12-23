@@ -361,7 +361,3 @@ function EventsList({ events }: { events: WebhookEvent[] }) {
 function handleTest(chatId: string) {
   console.log('Test message to', chatId);
 }
-
-function formatRelativeTime(date: string) {
-  return new Date(date).toLocaleString('pt-BR');
-}
