@@ -2,17 +2,16 @@
 
 import { useState, useEffect } from 'react';
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
-import { cn, formatRelativeTime } from '@/lib/shared/utils';
-import { Store, Plus, Truck, Package, CheckCircle, AlertCircle, X, Loader2, ExternalLink, Settings, Trash2, RefreshCw } from 'lucide-react';
+import { cn } from '@/lib/shared/utils';
+import { Store, Plus, Truck, Package, Settings, Trash2, RefreshCw } from 'lucide-react';
 
 interface Store {
   id: string;
   name: string;
   channel: 'mercadolivre' | 'shopee';
   external_id: string | null;
-  status: 'active' | 'inactive' | 'disconnected' | 'error';
+  status: string;
   last_sync_at: string | null;
-  settings: Record<string, any>;
   created_at: string;
 }
 
@@ -23,7 +22,7 @@ const CHANNEL_CONFIG = {
 
 export default function IntegrationsPage() {
   const supabase = createClientComponentClient();
-  const [stores, setStores] = useState<Store[]>([]);
+  const [stores, setStores] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [connecting, setConnecting] = useState<string | null>(null);
 
@@ -52,7 +51,7 @@ export default function IntegrationsPage() {
   }
 
   async function handleDisconnect(storeId: string) {
-    if (!confirm('Tem certeza que deseja desconectar esta loja? Os tokens serão revogados.')) return;
+    if (!confirm('Tem certeza que deseja desconectar esta loja?')) return;
     try {
       const { error } = await supabase.from('stores').update({ status: 'disconnected' }).eq('id', storeId);
       if (error) throw error;
@@ -72,21 +71,8 @@ export default function IntegrationsPage() {
     }
   }
 
-  const activeStores = stores.filter(s => s.status === 'active');
-  const inactiveStores = stores.filter(s => s.status !== 'active');
-
   if (loading) {
-    return (
-      <div className="space-y-6">
-        <div className="animate-pulse space-y-4">
-          <div className="h-8 bg-muted rounded w-1/4"></div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="h-48 bg-muted rounded-lg"></div>
-            <div className="h-48 bg-muted rounded-lg"></div>
-          </div>
-        </div>
-      </div>
-    );
+    return <div className="space-y-6"><div className="animate-pulse h-8 bg-muted rounded w-1/4" /></div>;
   }
 
   return (
@@ -105,11 +91,11 @@ export default function IntegrationsPage() {
         {(['mercadolivre', 'shopee'] as const).map((channel) => {
           const config = CHANNEL_CONFIG[channel];
           const Icon = config.icon;
-          const connectedStore = stores.find(s => s.channel === channel && s.status === 'active');
+          const connectedStore = stores.find((s) => s.channel === channel && s.status === 'active');
           const isConnecting = connecting === channel;
 
           return (
-            <div key={channel} className={cn('bg-card border rounded-lg p-6 relative', connectedStore && 'border-primary/50')}>
+            <div key={channel} className={cn('bg-card border rounded-lg p-6', connectedStore && 'border-primary/50')}>
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
                   <div className={cn('h-12 w-12 rounded-xl flex items-center justify-center', config.color + '/20')}>
@@ -138,110 +124,35 @@ export default function IntegrationsPage() {
                     </div>
                     <div>
                       <p className="text-muted-foreground">Última Sincronização</p>
-                      <p className={cn('font-medium', connectedStore.last_sync_at ? '' : 'text-muted-foreground')}>
-                        {connectedStore.last_sync_at ? 'Recentemente' : 'Nunca'}
-                      </p>
+                      <p>{connectedStore.last_sync_at ? 'Recentemente' : 'Nunca'}</p>
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    <button
-                      onClick={() => handleSync(connectedStore.id)}
-                      disabled={isConnecting}
-                      className="flex-1 px-3 py-2 border rounded-lg hover:bg-accent flex items-center justify-center gap-2 disabled:opacity-50"
-                    >
+                    <button onClick={() => handleSync(connectedStore.id)} disabled={false} className="flex-1 px-3 py-2 border rounded-lg hover:bg-accent flex items-center justify-center gap-2">
                       <RefreshCw className="h-4 w-4" />
                       Sincronizar Agora
                     </button>
-                    <button
-                      onClick={() => handleDisconnect(connectedStore.id)}
-                      className="px-3 py-2 border rounded-lg hover:bg-accent text-destructive flex items-center gap-2"
-                    >
+                    <button onClick={() => handleDisconnect(connectedStore.id)} className="px-3 py-2 border rounded-lg hover:bg-accent text-destructive flex items-center gap-2">
                       <Trash2 className="h-4 w-4" />
                       Desconectar
                     </button>
                   </div>
                 </div>
               ) : (
-                <button
-                  onClick={() => handleConnect(channel)}
-                  disabled={isConnecting}
-                  className={cn('w-full px-4 py-3 rounded-lg font-medium flex items-center justify-center gap-2', isConnecting ? 'bg-muted text-muted-foreground' : 'bg-primary text-primary-foreground hover:bg-primary/90')}
-                >
-                  {isConnecting ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Conectando...
-                    </>
-                  ) : (
-                    <>
-                      <Plus className="h-4 w-4" />
-                      Conectar {config.name}
-                    </>
-                  )}
+                <button onClick={() => handleConnect(channel)} disabled={false} className="w-full px-4 py-3 rounded-lg font-medium bg-primary text-primary-foreground hover:bg-primary/90 flex items-center justify-center gap-2">
+                  <Plus className="h-4 w-4" />
+                  Conectar {config.name}
                 </button>
               )}
             </div>
           );
         })}
       </div>
-
-      {activeStores.length > 0 && (
-        <div className="bg-card border rounded-lg overflow-hidden">
-          <div className="px-4 py-3 border-b font-semibold">Lojas Conectadas</div>
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr className="text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                  <th className="pb-3 px-4">Loja</th>
-                  <th className="pb-3 px-4">Canal</th>
-                  <th className="pb-3 px-4">ID Externo</th>
-                  <th className="pb-3 px-4">Status</th>
-                  <th className="pb-3 px-4">Última Sync</th>
-                  <th className="pb-3 px-4">Ações</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y">
-                {activeStores.map((store) => (
-                  <tr key={store.id} className="hover:bg-muted/50">
-                    <td className="py-3 px-4">
-                      <div className="flex items-center gap-3">
-                        <div className={cn('h-8 w-8 rounded-lg flex items-center justify-center', store.channel === 'mercadolivre' ? 'bg-yellow-100' : 'bg-orange-100')}>
-                          {CHANNEL_CONFIG[store.channel].icon.className={cn('h-4 w-4', store.channel === 'mercadolivre' ? 'text-yellow-600' : 'text-orange-600')}}
-                        </div>
-                        <div>
-                          <p className="font-medium">{store.name}</p>
-                          <p className="text-xs text-muted-foreground">Criada em {'Recentemente'}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4">
-                      <span className={cn('px-2 py-0.5 text-xs rounded', store.channel === 'mercadolivre' ? 'bg-yellow-100 text-yellow-700' : 'bg-orange-100 text-orange-700')}>
-                        {CHANNEL_CONFIG[store.channel].name}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 font-mono text-sm">{store.external_id || '—'}</td>
-                    <td className="py-3 px-4">
-                      <span className={cn('px-2 py-0.5 text-xs rounded font-medium', store.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700')}>
-                        {store.status}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 text-sm text-muted-foreground">
-                      {store.last_sync_at ? 'Recentemente' : 'Nunca'}
-                    </td>
-                    <td className="py-3 px-4">
-                      <div className="flex items-center gap-2">
-                        <button onClick={() => handleSync(store.id)} className="p-1.5 rounded hover:bg-accent" title="Sincronizar"><RefreshCw className="h-4 w-4" /></button>
-                        <button onClick={() => handleDisconnect(store.id)} className="p-1.5 rounded hover:bg-accent text-destructive" title="Desconectar"><Trash2 className="h-4 w-4" /></button>
-                        <a href={`/stores/${store.id}`} className="p-1.5 rounded hover:bg-accent" title="Configurações"><Settings className="h-4 w-4" /></a>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
+
+const CHANNEL_CONFIG = {
+  mercadolivre: { name: 'Mercado Livre', icon: Truck, color: 'bg-yellow-500', authUrl: '/api/auth/ml/start' },
+  shopee: { name: 'Shopee', icon: Package, color: 'bg-orange-500', authUrl: '/api/auth/shopee/start' },
+};
