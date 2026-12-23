@@ -14,8 +14,7 @@
     "test:e2e": "playwright test",
     "db:generate": "supabase gen types typescript --local > src/lib/supabase/types.ts",
     "db:push": "supabase db push",
-    "db:migrate": "supabase migration up",
-    "postinstall": "pnpm db:generate"
+    "db:migrate": "supabase migration up"
   },
   "dependencies": {
     "next": "^14.2.0",
