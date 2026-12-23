@@ -7,7 +7,7 @@ import { Plus, Search, Filter, ChevronDown, MoreHorizontal, Edit, Image, Trash2,
 import { PricingDrawer } from '@/components/catalog/PricingDrawer';
 import { ProductFormDialog } from '@/components/catalog/ProductFormDialog';
 import { ColumnDef } from '@tanstack/react-table';
-import { useReactTable, getCoreRowModel, getSortedRowModel, getFilteredRowModel, getPaginationRowModel, flexRender, createColumnHelper } from '@tanstack/react-table';
+import { useReactTable, getCoreRowModel, getSortedRowModel, getFilteredRowModel, getPaginationRowModel, flexRender } from '@tanstack/react-table';
 
 interface Product {
   id: string;
@@ -21,14 +21,15 @@ interface Product {
   created_at: string;
 }
 
-const columnHelper = createColumnHelper<Product>();
-
+// Definir colunas manualmente para evitar problemas de inferência de tipos do TanStack Table v8
 const columns: ColumnDef<Product>[] = [
-  columnHelper.accessor('sku', {
+  {
+    accessorKey: 'sku',
     header: 'SKU',
     cell: (info) => <span className="font-mono text-sm">{info.getValue()}</span>,
-  }),
-  columnHelper.accessor('name', {
+  },
+  {
+    accessorKey: 'name',
     header: 'Produto',
     cell: (info) => (
       <div>
@@ -36,20 +37,23 @@ const columns: ColumnDef<Product>[] = [
         <p className="text-xs text-muted-foreground">{info.row.original.variants.length} variante{info.row.original.variants.length !== 1 ? 's' : ''}</p>
       </div>
     ),
-  }),
-  columnHelper.accessor((row: Product) => row.category ?? '', {
+  },
+  {
+    accessorFn: (row: Product) => row.category ?? '',
     header: 'Categoria',
     cell: (info) => info.getValue() ? (
       <span className="px-2 py-0.5 text-xs rounded bg-muted">{info.getValue()}</span>
     ) : (
       <span className="text-xs text-muted-foreground">—</span>
     ),
-  }),
-  columnHelper.accessor('cogs', {
+  },
+  {
+    accessorKey: 'cogs',
     header: 'CMV',
     cell: (info) => <span className="font-medium">{formatBRL(info.getValue())}</span>,
-  }),
-  columnHelper.accessor('listings', {
+  },
+  {
+    accessorKey: 'listings',
     header: 'Canais',
     cell: (info) => (
       <div className="flex gap-1">
@@ -66,8 +70,8 @@ const columns: ColumnDef<Product>[] = [
         ))}
       </div>
     ),
-  }),
-  columnHelper.display({
+  },
+  {
     id: 'actions',
     header: 'Ações',
     cell: (info) => (
@@ -95,7 +99,7 @@ const columns: ColumnDef<Product>[] = [
         </button>
       </div>
     ),
-  }),
+  },
 ];
 
 export default function CatalogPage() {
