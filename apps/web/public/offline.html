@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline - Seller Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 16px;
+      padding: 40px 32px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      text-align: center;
+    }
+    .icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon svg { width: 40px; height: 40px; color: white; }
+    h1 { font-size: 1.5rem; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+    p { color: #64748b; line-height: 1.6; margin-bottom: 24px; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      color: #92400e;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .status::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .feature {
+      padding: 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      color: #475569;
+    }
+    .feature strong { color: #1e293b; display: block; margin-bottom: 4px; }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    button:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgb(59 130 246 / 0.4); }
+    button:active { transform: translateY(0); }
+    .footer {
+      margin-top: 24px;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+    .footer a { color: #3b82f6; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75l16.5 16.5" />
+      </svg>
+    </div>
+    <h1>Você está offline</h1>
+    <p>Sem conexão com a internet no momento. Alguns recursos podem não funcionar.</p>
+    
+    <div class="status">
+      <span>Modo offline ativo</span>
+    </div>
+
+    <div class="features">
+      <div class="feature"><strong>Dashboard</strong>Dados em cache</div>
+      <div class="feature"><strong>Catálogo</strong>Visualização offline</div>
+      <div class="feature"><strong>Pedidos</strong>Última sincronização</div>
+      <div class="feature"><strong>Configurações</strong>Acesso local</div>
+    </div>
+
+    <button onclick="window.location.reload()">Tentar Reconectar</button>
+
+    <div class="footer">
+      <p>Seller Hub v1.0 • <a href="/">Voltar ao início</a></p>
+    </div>
+  </div>
+
+  <script>
+    // Auto-retry when online
+    window.addEventListener('online', () => {
+      window.location.reload();
+    });
+
+    // Show cached data notice
+    if ('caches' in window) {
+      caches.keys().then(names => {
+        if (names.length > 0) {
+          console.log('Cached resources available:', names.length);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

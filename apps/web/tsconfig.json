@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@seller-hub/shared/*": ["../../packages/shared/src/*"],
+      "@seller-hub/margin-engine/*": ["../../packages/margin-engine/src/*"],
+      "@seller-hub/ml-client/*": ["../../packages/ml-client/src/*"],
+      "@seller-hub/shopee-client/*": ["../../packages/shopee-client/src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules", "dist", "build", ".next"]
+}
